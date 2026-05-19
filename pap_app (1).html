@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAP · Primeros Auxilios Psicológicos</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#E94560; --rose-lt:#FDEEF1; --rose-md:#F9B8C4;
+  --teal:#0F9B8E; --teal-lt:#E1F5EE; --teal-md:#5DCAA5;
+  --gold:#D97706; --gold-lt:#FEF6E4; --gold-md:#FCD34D;
+  --navy:#1A1A2E; --navy-mid:#16213E; --navy-lt:#E8EAF0;
+  --purple:#7C3AED; --purple-lt:#EDE9FE; --purple-md:#A78BFA;
+  --green:#16A34A; --green-lt:#DCFCE7; --green-md:#86EFAC;
+  --bg:#F8F9FB; --surface:#FFFFFF;
+  --border:rgba(0,0,0,0.09); --border-strong:rgba(0,0,0,0.16);
+  --text:#18181B; --text-muted:#6B7280; --text-hint:#9CA3AF;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px;
+  --sh:0 1px 4px rgba(0,0,0,0.07); --sh-md:0 3px 14px rgba(0,0,0,0.10); --sh-lg:0 8px 32px rgba(0,0,0,0.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* HEADER */
+.app-header{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.28)}
+.header-inner{max-width:920px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.hbrand{display:flex;align-items:center;gap:.7rem}
+.hlogo{width:38px;height:38px;background:var(--rose);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.htext .sup{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-md);margin-bottom:1px}
+.htext h1{font-size:14.5px;font-weight:700;color:#fff;line-height:1.2}
+.htext .sub{font-size:11px;color:#9CA3AF}
+.btn-doc{display:flex;align-items:center;gap:5px;padding:7px 13px;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--r-sm);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-doc:hover{background:rgba(255,255,255,.2)}
+
+/* UPS BANNER */
+.ups-banner{background:linear-gradient(135deg,#0D1B2A,var(--navy-mid));border-bottom:2px solid var(--rose);padding:.5rem 1.25rem}
+.ups-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.ups-inner span{font-size:11.5px;color:#CBD5E1}
+.ups-inner strong{color:#fff;font-weight:700}
+.ups-sep{color:var(--rose);font-size:10px}
+
+/* NAV */
+.main-nav{background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:71px;z-index:150;box-shadow:var(--sh)}
+.nav-inner{max-width:920px;margin:0 auto;display:flex;padding:0 .75rem}
+.main-nav button{padding:12px 14px;font-size:12.5px;font-weight:600;color:var(--text-muted);background:transparent;border:none;border-bottom:2.5px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:5px}
+.main-nav button.active{color:var(--rose);border-bottom-color:var(--rose)}
+.main-nav button:hover:not(.active){color:var(--text)}
+.nl{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;font-size:10.5px;font-weight:800;background:var(--navy-lt);color:var(--navy)}
+.main-nav button.active .nl{background:var(--rose);color:#fff}
+
+/* LAYOUT */
+.main-content{max-width:920px;margin:0 auto;padding:1.75rem 1.25rem 4rem}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);border-radius:var(--r-xl);padding:1.75rem;margin-bottom:1.1rem;position:relative;overflow:hidden}
+.hero::after{content:'🧠';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-size:68px;opacity:.07;pointer-events:none}
+.hero-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);background:rgba(233,69,96,.15);border:1px solid rgba(233,69,96,.3);border-radius:20px;padding:3px 11px;margin-bottom:.65rem}
+.hero h2{font-size:21px;font-weight:800;color:#fff;margin-bottom:.45rem;line-height:1.25}
+.hero p{font-size:13.5px;color:#9CA3AF;line-height:1.65;max-width:520px}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:.9rem}
+.pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:5px 11px;font-size:11.5px;color:#E2E8F0}
+.pill strong{color:var(--rose);font-size:13px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.2rem 1.4rem;margin-bottom:.95rem;box-shadow:var(--sh)}
+.card h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:.4rem;display:flex;align-items:center;gap:.45rem}
+.card p,.card li{font-size:13.5px;color:var(--text-muted);line-height:1.65}
+.card ul{padding-left:1.1rem;margin-top:.35rem}
+.card li{margin-bottom:.2rem}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem}
+.sec-letter{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;flex-shrink:0;color:#fff}
+.sec-hd-text .lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.sec-hd-text h2{font-size:18px;font-weight:800;color:var(--text)}
+
+/* SCENARIO */
+.scenario{border-radius:var(--r-md);padding:.95rem 1.15rem;margin-bottom:.95rem;border-left:4px solid}
+.scenario.rose{background:var(--rose-lt);border-color:var(--rose)}
+.scenario.teal{background:var(--teal-lt);border-color:var(--teal)}
+.scenario.gold{background:var(--gold-lt);border-color:var(--gold)}
+.scenario.purple{background:var(--purple-lt);border-color:var(--purple)}
+.scenario.green{background:var(--green-lt);border-color:var(--green)}
+.sc-title{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem}
+.scenario.rose .sc-title{color:var(--rose)} .scenario.teal .sc-title{color:var(--teal)}
+.scenario.gold .sc-title{color:var(--gold)} .scenario.purple .sc-title{color:var(--purple)}
+.scenario.green .sc-title{color:var(--green)}
+.scenario p{font-size:13.5px;color:var(--text);line-height:1.65;font-style:italic}
+
+/* TIP */
+.tip{background:var(--navy-lt);border-radius:var(--r-md);padding:.8rem 1rem;margin-bottom:.95rem;display:flex;gap:.6rem;align-items:flex-start}
+.tip-icon{font-size:17px;flex-shrink:0;margin-top:2px}
+.tip p{font-size:13px;color:var(--navy);line-height:1.6}
+.tip strong{color:var(--rose)}
+.tip em{color:#334155;font-style:italic}
+
+/* VERB LIST */
+.verb-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:.95rem}
+.verb-item{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-md);padding:.85rem 1.05rem;cursor:pointer;transition:all .18s}
+.verb-item:hover{border-color:var(--rose);background:var(--rose-lt);transform:translateX(3px)}
+.verb-item.selected{border-color:var(--rose);background:var(--rose-lt)}
+.verb-num{font-size:10px;font-weight:700;color:var(--text-hint);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
+.verb-item p{font-size:13.5px;color:var(--text);line-height:1.55}
+.verb-item p::before{content:'"';color:var(--rose);font-size:17px;font-weight:800;vertical-align:-.15em}
+.verb-item p::after{content:'"';color:var(--rose);font-size:17px;font-weight:800;vertical-align:-.15em}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.8rem}
+.chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid;cursor:pointer;transition:all .15s}
+.chip.rose{background:var(--rose-lt);color:var(--rose);border-color:var(--rose-md)}
+.chip.rose.on,.chip.rose:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.chip.teal{background:var(--teal-lt);color:var(--teal);border-color:var(--teal-md)}
+.chip.teal.on,.chip.teal:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* RESPONSE SECTION */
+.resp-sec{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.2rem 1.4rem;box-shadow:var(--sh)}
+.resp-sec h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:.2rem;display:flex;align-items:center;gap:.4rem}
+.resp-sec>p{font-size:13px;color:var(--text-muted);margin-bottom:.85rem}
+.flabel{font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:.3rem;margin-top:.7rem;display:block;text-transform:uppercase;letter-spacing:.05em}
+input.f,textarea.f,select.f{width:100%;padding:.6rem .85rem;font-size:13.5px;font-family:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--border-strong);border-radius:var(--r-sm);transition:border-color .15s}
+input.f:focus,textarea.f:focus,select.f:focus{outline:none;border-color:var(--rose)}
+textarea.f{min-height:100px;resize:vertical;line-height:1.6}
+.btn-send{margin-top:.85rem;width:100%;padding:11px 20px;font-size:14px;font-weight:700;color:#fff;background:var(--rose);border:none;border-radius:var(--r-sm);cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-send:hover{background:#C73250}.btn-send:disabled{background:var(--text-hint);cursor:not-allowed}
+.smsg{margin-top:.6rem;font-size:13px;border-radius:var(--r-sm);padding:8px 12px;display:none}
+.smsg.ok{background:var(--teal-lt);color:var(--teal);border:1px solid var(--teal-md);display:block}
+.smsg.err{background:var(--rose-lt);color:var(--rose);border:1px solid var(--rose-md);display:block}
+
+/* FROG */
+.frog-box{background:linear-gradient(160deg,#D1FAE5,#A7F3D0);border-radius:var(--r-xl);padding:1.6rem 1.25rem;text-align:center;margin-bottom:.95rem;border:1px solid var(--teal-md)}
+.frog-title{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:.2rem}
+.frog-sub{font-size:12px;color:#065F46;margin-bottom:1.1rem}
+.frog-scene{position:relative;width:130px;height:130px;margin:0 auto .9rem}
+.fb{width:86px;height:68px;background:#22C55E;border-radius:50% 50% 45% 45%;position:absolute;bottom:8px;left:50%;transform:translateX(-50%);transition:all .35s ease;box-shadow:0 4px 14px rgba(34,197,94,.3)}
+.fb.inh{transform:translateX(-50%) scaleX(1.18) scaleY(1.16);background:#16A34A}
+.fbelly{width:50px;height:36px;background:#86EFAC;border-radius:50%;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);transition:all .35s ease}
+.fbelly.inh{transform:translateX(-50%) scaleX(1.22) scaleY(1.2)}
+.feye{width:17px;height:17px;background:#15803D;border-radius:50%;position:absolute;top:0;border:2px solid #14532D}
+.feye.l{left:22px}.feye.r{right:22px}
+.fpupil{width:7px;height:7px;background:#111;border-radius:50%;position:absolute;top:4px;left:4px}
+.fmouth{width:28px;height:11px;border-radius:0 0 18px 18px;background:#14532D;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);transition:all .3s}
+.fmouth.exh{height:7px}
+.flegs{width:26px;height:13px;background:#16A34A;border-radius:50%;position:absolute;bottom:1px;transition:all .3s}
+.flegs.l{left:4px;transform:rotate(-20deg)}.flegs.r{right:4px;transform:rotate(20deg)}
+.flegs.l.inh{transform:rotate(-35deg) translateY(-4px)}.flegs.r.inh{transform:rotate(35deg) translateY(-4px)}
+.b-instr{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:.2rem;min-height:28px}
+.b-phase{font-size:12.5px;color:#065F46;margin-bottom:.85rem;min-height:18px}
+.b-bar-w{background:rgba(255,255,255,.5);border-radius:20px;height:9px;width:190px;margin:0 auto .8rem;overflow:hidden}
+.b-bar{height:9px;background:var(--teal);border-radius:20px;width:0%;transition:width linear}
+.b-ctrls{display:flex;gap:.6rem;justify-content:center}
+.btn-br{padding:8px 18px;border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .15s}
+.btn-br.go{background:var(--teal);color:#fff}.btn-br.go:hover{background:#0C7A70}
+.btn-br.st{background:rgba(0,0,0,.08);color:var(--text-muted)}
+.b-cnt{font-size:12px;color:#065F46;margin-top:.45rem}
+.b-done{font-size:13px;font-weight:700;color:var(--teal);margin-top:.25rem}
+
+/* DO DONT */
+.do-dont{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.95rem}
+.do-card,.dont-card{border-radius:var(--r-md);padding:.85rem 1rem}
+.do-card{background:var(--green-lt);border:1.5px solid var(--green-md)}
+.dont-card{background:var(--rose-lt);border:1.5px solid var(--rose-md)}
+.do-lbl{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.4rem;color:var(--green)}
+.dont-lbl{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.4rem;color:var(--rose)}
+.do-card li,.dont-card li{font-size:12.5px;color:var(--text);line-height:1.65;margin-bottom:.2rem}
+.do-card ul,.dont-card ul{padding-left:.9rem}
+
+/* NEEDS */
+.needs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:.95rem}
+.need-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:.85rem;cursor:pointer;transition:all .18s}
+.need-card:hover{border-color:var(--gold);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.need-card.on{border-color:var(--gold);background:var(--gold-lt)}
+.need-icon{font-size:22px;margin-bottom:.3rem}
+.need-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:.15rem}
+.need-desc{font-size:11.5px;color:var(--text-muted);line-height:1.5}
+
+/* NETWORKS */
+.net-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:.95rem}
+.net-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:.85rem;cursor:pointer;transition:all .18s}
+.net-card:hover{border-color:var(--purple);box-shadow:var(--sh-md)}
+.net-card.on{border-color:var(--purple);background:var(--purple-lt)}
+.net-type{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);margin-bottom:.2rem}
+.net-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:.15rem}
+.net-ex{font-size:11.5px;color:var(--text-muted)}
+
+/* PSYCHOED */
+.pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.95rem}
+.pe-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:.85rem}
+.pe-card.ok{border-left:4px solid var(--green)}
+.pe-card.al{border-left:4px solid var(--rose)}
+.pe-lbl{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem}
+.pe-card.ok .pe-lbl{color:var(--green)}.pe-card.al .pe-lbl{color:var(--rose)}
+.pe-card p{font-size:13px;color:var(--text);line-height:1.55}
+
+/* PROGRESS */
+.prog-row{display:flex;align-items:center;gap:5px;margin-bottom:1.4rem}
+.prog-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;flex-shrink:0}
+.prog-line{flex:1;height:2px;background:var(--border)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:600;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--r-xl);padding:1.75rem;width:100%;max-width:400px;margin:1rem;box-shadow:var(--sh-lg)}
+.modal h2{font-size:18px;font-weight:800;margin-bottom:.3rem}
+.modal>p{font-size:13px;color:var(--text-muted);margin-bottom:.95rem}
+.modal input{width:100%;padding:.7rem 1rem;font-size:14px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);margin-bottom:.6rem;font-family:inherit}
+.modal input:focus{outline:none;border-color:var(--rose)}
+.btn-row{display:flex;gap:8px}
+.btn-prim{flex:1;padding:10px 16px;font-size:14px;font-weight:700;color:#fff;background:var(--rose);border:none;border-radius:var(--r-sm);cursor:pointer}
+.btn-prim:hover{background:#C73250}
+.btn-sec{padding:10px 16px;font-size:14px;color:var(--text-muted);background:transparent;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);cursor:pointer}
+.merr{font-size:12.5px;color:var(--rose);margin-top:-.3rem;margin-bottom:.5rem;display:none}
+
+/* PANEL DOCENTE */
+.panel-doc{display:none;position:fixed;inset:0;background:var(--bg);z-index:500;overflow-y:auto}
+.panel-doc.open{display:block}
+.panel-top{background:var(--navy);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:var(--sh-md)}
+.panel-top h2{font-size:16px;font-weight:800;color:#fff;display:flex;align-items:center;gap:.5rem}
+.btn-close{padding:7px 13px;font-size:13px;color:#9CA3AF;border:1px solid rgba(255,255,255,.15);border-radius:var(--r-sm);background:transparent;cursor:pointer}
+.btn-close:hover{color:#fff}
+.panel-body{max-width:920px;margin:0 auto;padding:1.5rem 1.25rem}
+.panel-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.4rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:1rem;text-align:center;box-shadow:var(--sh)}
+.stat-num{font-size:25px;font-weight:800;color:var(--rose)}
+.stat-lbl{font-size:11px;color:var(--text-muted);margin-top:2px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.2rem;align-items:center}
+.filtros label{font-size:12.5px;color:var(--text-muted)}
+.filtros select,.filtros input{padding:6px 10px;font-size:13px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font-family:inherit}
+.btn-ref{padding:7px 13px;font-size:13px;font-weight:700;color:var(--teal);border:1px solid var(--teal-md);background:var(--teal-lt);border-radius:var(--r-sm);cursor:pointer}
+.rep-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:1.1rem 1.2rem;margin-bottom:.8rem;box-shadow:var(--sh)}
+.rep-meta{display:flex;align-items:center;gap:9px;margin-bottom:.55rem;flex-wrap:wrap}
+.rep-nombre{font-size:14px;font-weight:700;color:var(--text)}
+.rep-sesion{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.rep-fecha{font-size:11px;color:var(--text-hint);margin-left:auto}
+.rep-campo{margin-top:.55rem}
+.rep-clbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-hint);margin-bottom:3px}
+.rep-cval{font-size:13px;color:var(--text);line-height:1.6;background:var(--bg);border-radius:var(--r-sm);padding:.45rem .7rem;border:1px solid var(--border);white-space:pre-wrap}
+.no-reps{text-align:center;padding:3rem 1rem;color:var(--text-muted);font-size:14px}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:600px){
+  .needs-grid,.net-grid,.pe-grid,.do-dont{grid-template-columns:1fr}
+  .panel-stats{grid-template-columns:repeat(2,1fr)}
+  .main-content{padding:1.25rem .9rem 3rem}
+  .htext h1{font-size:13px}
+  .ups-inner{flex-direction:column;gap:.2rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<script>
+const CONFIG = {
+  PASSWORD: "pap2026",
+  SCRIPT_URL: "TU_SCRIPT_URL_AQUI"
+};
+const SES_COLORS = {
+  "A - Escucha Activa":  { bg:"#FDEEF1", color:"#C73250" },
+  "B - Ventilación":     { bg:"#E1F5EE", color:"#0C7A70" },
+  "C - Categorización":  { bg:"#FEF6E4", color:"#92690A" },
+  "D - Redes de Apoyo":  { bg:"#EDE9FE", color:"#5B21B6" },
+  "E - Psicoeducación":  { bg:"#DCFCE7", color:"#15803D" },
+};
+</script>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="hbrand">
+      <div class="hlogo">🧠</div>
+      <div class="htext">
+        <div class="sup">Capacitación PAP 2026</div>
+        <h1>Primeros Auxilios Psicológicos</h1>
+        <div class="sub">Protocolo ABCDE · Personal Administrativo</div>
+      </div>
+    </div>
+    <button class="btn-doc" onclick="abrirModal()">🔐 Docente</button>
+  </div>
+</header>
+
+<!-- UPS BANNER -->
+<div class="ups-banner">
+  <div class="ups-inner">
+    <span>🎓 <strong>Ps. Bryan Palma</strong></span>
+    <span class="ups-sep">·</span>
+    <span><strong>Universidad Politécnica Salesiana</strong></span>
+    <span class="ups-sep">·</span>
+    <span>Campus María Auxiliadora</span>
+    <span class="ups-sep">·</span>
+    <span>Capacitación en Primeros Auxilios Psicológicos</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <button class="active" onclick="showTab('inicio',this)">🏠 Inicio</button>
+    <button onclick="showTab('A',this)"><span class="nl">A</span> Escucha Activa</button>
+    <button onclick="showTab('B',this)"><span class="nl">B</span> Ventilación</button>
+    <button onclick="showTab('C',this)"><span class="nl">C</span> Categorización</button>
+    <button onclick="showTab('D',this)"><span class="nl">D</span> Redes de Apoyo</button>
+    <button onclick="showTab('E',this)"><span class="nl">E</span> Psicoeducación</button>
+  </div>
+</nav>
+
+<main class="main-content">
+
+<!-- ═══ INICIO ═══ -->
+<div class="tab-pane active" id="tab-inicio">
+  <div class="hero">
+    <div class="hero-badge">Protocolo ABCDE · OPS / OMS</div>
+    <h2>¿Qué son los Primeros Auxilios Psicológicos?</h2>
+    <p>Los PAP son una herramienta estructurada de apoyo inmediato para personas en crisis. No se necesita ser psicólogo para aplicarlos — cualquier persona capacitada puede brindar apoyo seguro y efectivo siguiendo el protocolo ABCDE.</p>
+    <div class="pills">
+      <div class="pill"><strong>A</strong> Escucha Activa</div>
+      <div class="pill"><strong>B</strong> Ventilación</div>
+      <div class="pill"><strong>C</strong> Categorización</div>
+      <div class="pill"><strong>D</strong> Redes de Apoyo</div>
+      <div class="pill"><strong>E</strong> Psicoeducación</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🚨 ¿Qué es una crisis?</h3>
+    <p>Un <strong>estado temporal de desorganización emocional</strong> donde la persona siente que sus recursos internos son insuficientes para enfrentar lo que vive. Se manifiesta con:</p>
+    <ul>
+      <li><strong>Emocional:</strong> llanto incontrolable, angustia intensa, labilidad emocional</li>
+      <li><strong>Cognitivo:</strong> confusión, dificultad para pensar, pensamientos intrusivos</li>
+      <li><strong>Físico:</strong> temblores, taquicardia, dificultad para respirar, sensación de desmayo</li>
+    </ul>
+  </div>
+
+  <div class="do-dont">
+    <div class="do-card">
+      <div class="do-lbl">✅ Sí hacer</div>
+      <ul>
+        <li>Escuchar sin interrumpir</li>
+        <li>Validar lo que siente</li>
+        <li>Hablar con calma y despacio</li>
+        <li>Preguntar directamente si está bien</li>
+        <li>Acompañar sin juzgar</li>
+      </ul>
+    </div>
+    <div class="dont-card">
+      <div class="dont-lbl">❌ Nunca decir</div>
+      <ul>
+        <li>"Cálmate, no es para tanto"</li>
+        <li>"Otros están peor que tú"</li>
+        <li>"Sé fuerte, no llores"</li>
+        <li>"Todo pasa, mañana verás"</li>
+        <li>"Tú mismo te buscaste esto"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prog-row">
+    <div class="prog-dot" style="background:var(--rose)">A</div><div class="prog-line"></div>
+    <div class="prog-dot" style="background:var(--teal)">B</div><div class="prog-line"></div>
+    <div class="prog-dot" style="background:var(--gold)">C</div><div class="prog-line"></div>
+    <div class="prog-dot" style="background:var(--purple)">D</div><div class="prog-line"></div>
+    <div class="prog-dot" style="background:var(--green)">E</div>
+  </div>
+  <div style="text-align:center;font-size:12.5px;color:var(--text-hint);margin-top:-.7rem">
+    Navega por cada letra para practicar cada paso del protocolo →
+  </div>
+</div>
+
+<!-- ═══ A: ESCUCHA ACTIVA ═══ -->
+<div class="tab-pane" id="tab-A">
+  <div class="sec-hd">
+    <div class="sec-letter" style="background:var(--rose)">A</div>
+    <div class="sec-hd-text">
+      <div class="lbl" style="color:var(--rose)">Primer paso · ABCDE</div>
+      <h2>Escucha Activa y Validación Emocional</h2>
+    </div>
+  </div>
+
+  <div class="scenario rose">
+    <div class="sc-title">🎭 Situación</div>
+    <p>Una docente de tu institución llega a tu oficina visiblemente angustiada. Está llorando y dice que no sabe qué hacer. Tú eres quien la recibe.</p>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <p><strong>Tu rol ahora:</strong> No tienes que resolver el problema. Debes hacer sentir a la persona que <strong>no está sola</strong> y que es escuchada. La validación emocional es la base de todo el protocolo.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎙️ El paciente verbaliza...</h3>
+    <p style="margin-bottom:.7rem">Selecciona una verbalización y practica cómo responderías aplicando escucha activa y validación emocional.</p>
+    <div class="verb-list" id="vlist-A">
+      <div class="verb-item" onclick="selVerb(this,'A',0)">
+        <div class="verb-num">Verbalización 01</div>
+        <p>Ya no puedo más. Siento que todo me pesa y no encuentro la salida. Nadie me entiende.</p>
+      </div>
+      <div class="verb-item" onclick="selVerb(this,'A',1)">
+        <div class="verb-num">Verbalización 02</div>
+        <p>Estoy muy asustada. Hoy casi no pude levantarme. Mi cuerpo no responde y no sé qué me pasa.</p>
+      </div>
+      <div class="verb-item" onclick="selVerb(this,'A',2)">
+        <div class="verb-num">Verbalización 03</div>
+        <p>Me siento completamente sola. En casa nadie me apoya y en el trabajo tampoco. ¿Para qué sigo?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🛠️ Técnicas que puedes aplicar</h3>
+    <div class="chips" id="chips-A">
+      <span class="chip rose" onclick="this.classList.toggle('on')">Parafraseo</span>
+      <span class="chip rose" onclick="this.classList.toggle('on')">Reflejo emocional</span>
+      <span class="chip rose" onclick="this.classList.toggle('on')">Validación</span>
+      <span class="chip rose" onclick="this.classList.toggle('on')">Pregunta abierta</span>
+      <span class="chip rose" onclick="this.classList.toggle('on')">Silencio activo</span>
+      <span class="chip rose" onclick="this.classList.toggle('on')">Normalización</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-hint)">Marca las técnicas que usarás en tu respuesta.</p>
+  </div>
+
+  <div class="resp-sec">
+    <h4>✍️ Tu respuesta como primer respondiente</h4>
+    <p>Escribe cómo responderías a la verbalización seleccionada. Aplica escucha activa y validación emocional — sin dar consejos todavía.</p>
+    <label class="flabel">Tu nombre completo</label>
+    <input class="f" id="nombre-A" type="text" placeholder="Escribe tu nombre y apellido">
+    <label class="flabel">Verbalización elegida</label>
+    <input class="f" id="verb-A" type="text" placeholder="Selecciona una verbalización arriba" readonly>
+    <label class="flabel">Tu respuesta de escucha activa y validación</label>
+    <textarea class="f" id="resp-A" placeholder='Ejemplo: "Entiendo que estás cargando mucho en este momento. Es completamente comprensible sentirse así cuando todo pesa tanto. Estoy aquí contigo, quiero escucharte. ¿Puedes contarme un poco más de lo que estás viviendo?"&#10;&#10;Ahora escribe la tuya...'></textarea>
+    <button class="btn-send" onclick="enviar('A')"><span>Enviar respuesta</span></button>
+    <div class="smsg" id="msg-A"></div>
+  </div>
+</div>
+
+<!-- ═══ B: VENTILACIÓN ═══ -->
+<div class="tab-pane" id="tab-B">
+  <div class="sec-hd">
+    <div class="sec-letter" style="background:var(--teal)">B</div>
+    <div class="sec-hd-text">
+      <div class="lbl" style="color:var(--teal)">Segundo paso · ABCDE</div>
+      <h2>Reentrenamiento de la Ventilación</h2>
+    </div>
+  </div>
+
+  <div class="scenario teal">
+    <div class="sc-title">🎭 Situación</div>
+    <p>La persona ha comenzado a respirar de forma agitada, sus manos tiemblan y dice que siente el corazón muy acelerado. Necesitas ayudarla a regular su sistema nervioso antes de continuar.</p>
+  </div>
+
+  <div class="card">
+    <h3>🧬 ¿Por qué funciona?</h3>
+    <p>En crisis, el sistema nervioso simpático se activa (modo pelea-huida). La respiración diafragmática activa el nervio vago y el sistema parasimpático, <strong>reduciendo físicamente la respuesta de estrés</strong> en segundos. No es relajación: es fisiología.</p>
+  </div>
+
+  <!-- SAPO -->
+  <div class="frog-box">
+    <div class="frog-title">🐸 Respiración Diafragmática con Sapo</div>
+    <div class="frog-sub">Sigue el ritmo: 4s inhala · 4s retén · 6s exhala</div>
+    <div class="frog-scene">
+      <div class="feye l"><div class="fpupil"></div></div>
+      <div class="feye r"><div class="fpupil"></div></div>
+      <div class="fb" id="fb">
+        <div class="fbelly" id="fbelly"></div>
+        <div class="fmouth" id="fmouth"></div>
+      </div>
+      <div class="flegs l" id="flegsL"></div>
+      <div class="flegs r" id="flegsR"></div>
+    </div>
+    <div class="b-instr" id="bInstr">Listo para comenzar</div>
+    <div class="b-phase" id="bPhase">Pulsa ▶ Iniciar para comenzar</div>
+    <div class="b-bar-w"><div class="b-bar" id="bBar"></div></div>
+    <div class="b-ctrls">
+      <button class="btn-br go" onclick="startBreath()">▶ Iniciar</button>
+      <button class="btn-br st" onclick="stopBreath()">⏹ Detener</button>
+    </div>
+    <div class="b-cnt" id="bCnt"></div>
+    <div class="b-done" id="bDone"></div>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">🗣️</span>
+    <p><strong>Qué decir mientras guías:</strong> <em>"Vamos a respirar juntos. Inhala despacio por la nariz... aguanta... y ahora suelta lentamente por la boca. Exacto, así. Muy bien."</em></p>
+  </div>
+
+  <div class="do-dont">
+    <div class="do-card">
+      <div class="do-lbl">✅ Hacer</div>
+      <ul>
+        <li>Respirar junto a la persona</li>
+        <li>Hablar en voz baja y pausada</li>
+        <li>Dar instrucciones simples</li>
+        <li>Repetir mínimo 3 ciclos</li>
+      </ul>
+    </div>
+    <div class="dont-card">
+      <div class="dont-lbl">❌ Evitar</div>
+      <ul>
+        <li>Apresurar el ejercicio</li>
+        <li>Decirle "respira normal"</li>
+        <li>Hablar demasiado</li>
+        <li>Detenerse antes de 3 ciclos</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="resp-sec">
+    <h4>✍️ Práctica escrita</h4>
+    <p>Describe cómo guiarías la ventilación. Incluye exactamente qué dirías y cómo acompañarías el proceso.</p>
+    <label class="flabel">Tu nombre completo</label>
+    <input class="f" id="nombre-B" type="text" placeholder="Escribe tu nombre y apellido">
+    <label class="flabel">¿Cómo guiarías la ventilación? (escribe lo que dirías)</label>
+    <textarea class="f" id="resp-B" placeholder="Incluye:&#10;— Qué postura pedirías&#10;— Las instrucciones exactas que darías (palabra por palabra)&#10;— Cuántos ciclos harías&#10;— Cómo sabrías que la persona se está regulando"></textarea>
+    <button class="btn-send" onclick="enviar('B')"><span>Enviar práctica</span></button>
+    <div class="smsg" id="msg-B"></div>
+  </div>
+</div>
+
+<!-- ═══ C: CATEGORIZACIÓN ═══ -->
+<div class="tab-pane" id="tab-C">
+  <div class="sec-hd">
+    <div class="sec-letter" style="background:var(--gold)">C</div>
+    <div class="sec-hd-text">
+      <div class="lbl" style="color:var(--gold)">Tercer paso · ABCDE</div>
+      <h2>Categorización de Necesidades</h2>
+    </div>
+  </div>
+
+  <div class="scenario gold">
+    <div class="sc-title">🎭 Situación</div>
+    <p>Después de escuchar y ayudar a regular a la persona, necesitas entender qué es lo más urgente para ella. Su mente está desbordada y tu rol es ayudarla a ordenar sus necesidades.</p>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <p><strong>Frase de apertura:</strong> <em>"¿Qué es lo que más le preocupa ahora mismo?"</em> — Si hay múltiples cosas: <em>"Son muchas cosas a la vez. ¿Le parece si vamos una por una, empezando por lo más urgente?"</em></p>
+  </div>
+
+  <div class="card">
+    <h3>📋 Áreas de necesidad a explorar</h3>
+    <p style="margin-bottom:.7rem">Selecciona las áreas que identificarías en el caso y que luego priorizarías en tu respuesta:</p>
+    <div class="needs-grid" id="needsGrid">
+      <div class="need-card" onclick="this.classList.toggle('on')">
+        <div class="need-icon">🏠</div>
+        <div class="need-name">Seguridad inmediata</div>
+        <div class="need-desc">¿Está en riesgo físico? ¿Tiene dónde estar esta noche?</div>
+      </div>
+      <div class="need-card" onclick="this.classList.toggle('on')">
+        <div class="need-icon">💊</div>
+        <div class="need-name">Salud física / mental</div>
+        <div class="need-desc">¿Necesita atención médica o psicológica urgente?</div>
+      </div>
+      <div class="need-card" onclick="this.classList.toggle('on')">
+        <div class="need-icon">👨‍👩‍👧</div>
+        <div class="need-name">Red familiar</div>
+        <div class="need-desc">¿Tiene personas cercanas que puedan apoyarla ahora?</div>
+      </div>
+      <div class="need-card" onclick="this.classList.toggle('on')">
+        <div class="need-icon">💼</div>
+        <div class="need-name">Situación laboral</div>
+        <div class="need-desc">¿La crisis afecta su capacidad de trabajar hoy?</div>
+      </div>
+      <div class="need-card" onclick="this.classList.toggle('on')">
+        <div class="need-icon">💰</div>
+        <div class="need-name">Necesidades básicas</div>
+        <div class="need-desc">¿Tiene acceso a alimentación, transporte, recursos?</div>
+      </div>
+      <div class="need-card" onclick="this.classList.toggle('on')">
+        <div class="need-icon">📱</div>
+        <div class="need-name">Información y orientación</div>
+        <div class="need-desc">¿Necesita saber a quién llamar o a dónde ir?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resp-sec">
+    <h4>✍️ Categoriza y prioriza</h4>
+    <p>Escribe cómo organizarías las necesidades de la persona. ¿Cuál atenderías primero y por qué?</p>
+    <label class="flabel">Tu nombre completo</label>
+    <input class="f" id="nombre-C" type="text" placeholder="Escribe tu nombre y apellido">
+    <label class="flabel">Tu categorización y priorización de necesidades</label>
+    <textarea class="f" id="resp-C" placeholder="Describe:&#10;— Las necesidades que identificaste (marcadas arriba)&#10;— En qué orden las abordarías y por qué&#10;— Qué frases exactas usarías para ayudar a la persona a priorizarlas contigo" style="min-height:115px"></textarea>
+    <button class="btn-send" onclick="enviar('C')"><span>Enviar categorización</span></button>
+    <div class="smsg" id="msg-C"></div>
+  </div>
+</div>
+
+<!-- ═══ D: REDES DE APOYO ═══ -->
+<div class="tab-pane" id="tab-D">
+  <div class="sec-hd">
+    <div class="sec-letter" style="background:var(--purple)">D</div>
+    <div class="sec-hd-text">
+      <div class="lbl" style="color:var(--purple)">Cuarto paso · ABCDE</div>
+      <h2>Derivación a Redes de Apoyo</h2>
+    </div>
+  </div>
+
+  <div class="scenario purple">
+    <div class="sc-title">🎭 Situación</div>
+    <p>Ya identificaste las necesidades de la persona. Ahora tu rol es ayudarla a conectar con las personas y servicios que pueden acompañarla más allá de este momento.</p>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <p><strong>Frase clave:</strong> <em>"Hay personas y servicios que pueden seguir apoyándote. ¿Me permite ayudarle a contactarlos?"</em> — No das el paso solo. Lo das <strong>junto a la persona.</strong></p>
+  </div>
+
+  <div class="card">
+    <h3>🌐 Tipos de redes de apoyo</h3>
+    <p style="margin-bottom:.7rem">Selecciona las redes que activarías para el caso:</p>
+    <div class="net-grid">
+      <div class="net-card" onclick="this.classList.toggle('on')">
+        <div class="net-type">Red informal</div>
+        <div class="net-name">👨‍👩‍👧 Familia cercana</div>
+        <div class="net-ex">Cónyuge, padres, hermanos, hijos</div>
+      </div>
+      <div class="net-card" onclick="this.classList.toggle('on')">
+        <div class="net-type">Red informal</div>
+        <div class="net-name">👫 Amistades de confianza</div>
+        <div class="net-ex">Compañeros de trabajo, amigos cercanos</div>
+      </div>
+      <div class="net-card" onclick="this.classList.toggle('on')">
+        <div class="net-type">Red formal</div>
+        <div class="net-name">🏥 Servicios de salud mental</div>
+        <div class="net-ex">Psicólogo, médico, IESS, centros de salud</div>
+      </div>
+      <div class="net-card" onclick="this.classList.toggle('on')">
+        <div class="net-type">Red institucional</div>
+        <div class="net-name">🏫 Recursos de la institución</div>
+        <div class="net-ex">DOBE, bienestar estudiantil, RRHH, DECE</div>
+      </div>
+      <div class="net-card" onclick="this.classList.toggle('on')">
+        <div class="net-type">Red comunitaria</div>
+        <div class="net-name">⛪ Líderes comunitarios</div>
+        <div class="net-ex">Grupos de apoyo, líderes espirituales</div>
+      </div>
+      <div class="net-card" onclick="this.classList.toggle('on')">
+        <div class="net-type">Red de emergencia</div>
+        <div class="net-name">🚨 Líneas de crisis</div>
+        <div class="net-ex">ECU-911 · Línea de la Vida 1800-SALUD</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resp-sec">
+    <h4>✍️ Plan de derivación</h4>
+    <p>Escribe cómo realizarías la derivación. ¿A qué red derivarías primero? ¿Cómo lo propondrías?</p>
+    <label class="flabel">Tu nombre completo</label>
+    <input class="f" id="nombre-D" type="text" placeholder="Escribe tu nombre y apellido">
+    <label class="flabel">Tu plan de derivación</label>
+    <textarea class="f" id="resp-D" placeholder="Describe:&#10;— Qué red activarías primero y por qué&#10;— Cómo le propondrías el contacto a la persona&#10;— Qué dirías exactamente (escribe las frases)&#10;— Cómo te asegurarías de que quede conectada antes de despedirte"></textarea>
+    <button class="btn-send" onclick="enviar('D')"><span>Enviar plan</span></button>
+    <div class="smsg" id="msg-D"></div>
+  </div>
+</div>
+
+<!-- ═══ E: PSICOEDUCACIÓN ═══ -->
+<div class="tab-pane" id="tab-E">
+  <div class="sec-hd">
+    <div class="sec-letter" style="background:var(--green)">E</div>
+    <div class="sec-hd-text">
+      <div class="lbl" style="color:var(--green)">Quinto paso · ABCDE</div>
+      <h2>Psicoeducación</h2>
+    </div>
+  </div>
+
+  <div class="scenario green">
+    <div class="sc-title">🎭 Situación</div>
+    <p>Antes de cerrar la intervención, necesitas ayudar a la persona a comprender lo que le está pasando: que sus reacciones son normales y qué puede esperar en los próximos días.</p>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <p><strong>Objetivo clave: normalizar sin minimizar.</strong> La persona no debe irse pensando que está <em>"perdiendo la cabeza"</em>. Sus reacciones son esperadas ante una situación de crisis.</p>
+  </div>
+
+  <div class="card">
+    <h3>📚 Reacciones normales en crisis — qué comunicar</h3>
+    <div class="pe-grid">
+      <div class="pe-card ok"><div class="pe-lbl">✅ Normal</div><p>Dificultad para dormir o comer en los días siguientes</p></div>
+      <div class="pe-card ok"><div class="pe-lbl">✅ Normal</div><p>Sentirse entumecida emocionalmente o "fuera del cuerpo"</p></div>
+      <div class="pe-card ok"><div class="pe-lbl">✅ Normal</div><p>Recordar el evento de forma repetitiva o involuntaria</p></div>
+      <div class="pe-card ok"><div class="pe-lbl">✅ Normal</div><p>Irritabilidad, llanto sin razón aparente, cambios de humor</p></div>
+      <div class="pe-card al"><div class="pe-lbl">⚠️ Buscar ayuda si...</div><p>Los síntomas persisten más de 4 semanas sin mejorar</p></div>
+      <div class="pe-card al"><div class="pe-lbl">⚠️ Buscar ayuda si...</div><p>Aparecen pensamientos de hacerse daño o de no querer seguir</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🗣️ Frases modelo para psicoeducar</h3>
+    <div class="verb-list">
+      <div class="verb-item" style="cursor:default;pointer-events:none">
+        <div class="verb-num">Normalización</div>
+        <p>Lo que estás sintiendo es una respuesta natural de tu cuerpo y mente ante una situación muy difícil. No significa que estés perdiendo el control.</p>
+      </div>
+      <div class="verb-item" style="cursor:default;pointer-events:none">
+        <div class="verb-num">Expectativa realista</div>
+        <p>En los próximos días puedes sentirte cansada, con dificultad para concentrarte o con el sueño alterado. Eso es normal y va a ir mejorando.</p>
+      </div>
+      <div class="verb-item" style="cursor:default;pointer-events:none">
+        <div class="verb-num">Autocuidado</div>
+        <p>Es importante que trates de comer, descansar y no estar sola. Si los síntomas no mejoran en una semana, es importante buscar apoyo profesional.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="resp-sec">
+    <h4>✍️ Tu cierre psicoeducativo</h4>
+    <p>Escribe cómo cerrarías la intervención. ¿Qué le dirías a la persona sobre lo que está viviendo?</p>
+    <label class="flabel">Tu nombre completo</label>
+    <input class="f" id="nombre-E" type="text" placeholder="Escribe tu nombre y apellido">
+    <label class="flabel">Sesión del protocolo en la que más te enfocaste hoy</label>
+    <select class="f" id="sesion-E">
+      <option value="">— Selecciona —</option>
+      <option>Practiqué todo el protocolo ABCDE</option>
+      <option>Me enfoqué en escucha activa (A)</option>
+      <option>Me enfoqué en ventilación (B)</option>
+      <option>Me enfoqué en categorización (C)</option>
+      <option>Me enfoqué en redes de apoyo (D)</option>
+      <option>Me enfoqué en psicoeducación (E)</option>
+    </select>
+    <label class="flabel">Tu cierre psicoeducativo (escribe exactamente lo que dirías)</label>
+    <textarea class="f" id="resp-E" placeholder="Incluye:&#10;— Cómo normalizarías las reacciones de la persona&#10;— Qué expectativas le darías para los próximos días&#10;— Qué señales de alerta le explicarías&#10;— Cómo cerrarías la intervención y te despedirías&#10;— Una reflexión personal sobre lo que aprendiste hoy"></textarea>
+    <button class="btn-send" onclick="enviar('E')"><span>Enviar cierre</span></button>
+    <div class="smsg" id="msg-E"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="mModal">
+  <div class="modal">
+    <h2>🔐 Acceso Docente</h2>
+    <p>Ingresa la contraseña para revisar las respuestas de los participantes.</p>
+    <input type="password" id="mPass" placeholder="Contraseña" onkeydown="if(event.key==='Enter')checkPass()">
+    <div class="merr" id="mErr">❌ Contraseña incorrecta</div>
+    <div class="btn-row">
+      <button class="btn-prim" onclick="checkPass()">Entrar</button>
+      <button class="btn-sec" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL DOCENTE -->
+<div class="panel-doc" id="pDoc">
+  <div class="panel-top">
+    <h2>📊 Respuestas · PAP 2026</h2>
+    <button class="btn-close" onclick="closePanel()">✕ Cerrar</button>
+  </div>
+  <div class="panel-body">
+    <div class="panel-stats">
+      <div class="stat-card"><div class="stat-num" id="stTotal">—</div><div class="stat-lbl">Total envíos</div></div>
+      <div class="stat-card"><div class="stat-num" id="stHoy">—</div><div class="stat-lbl">Hoy</div></div>
+      <div class="stat-card"><div class="stat-num" id="stSes">—</div><div class="stat-lbl">Sesiones distintas</div></div>
+      <div class="stat-card"><div class="stat-num" id="stPart">—</div><div class="stat-lbl">Participantes</div></div>
+    </div>
+    <div class="filtros">
+      <label>Sesión:</label>
+      <select id="filtSes" onchange="renderReps()">
+        <option value="">Todas</option>
+        <option>A - Escucha Activa</option>
+        <option>B - Ventilación</option>
+        <option>C - Categorización</option>
+        <option>D - Redes de Apoyo</option>
+        <option>E - Psicoeducación</option>
+      </select>
+      <input type="text" id="filtNom" placeholder="Buscar por nombre..." oninput="renderReps()" style="flex:1;min-width:150px">
+      <button class="btn-ref" onclick="loadReps()">↻ Actualizar</button>
+    </div>
+    <div id="repList"><div class="no-reps">⏳ Cargando...</div></div>
+  </div>
+</div>
+
+<script>
+/* ── BREATHING ── */
+let bTimer = null, bCycles = 0, bPhaseIdx = 0;
+const BPHASES = [
+  { lbl:"Inhala...",  ph:"Respira profundo por la nariz", dur:4000, barTo:"100%", frog:"inh"  },
+  { lbl:"Aguanta",    ph:"Retén el aire suavemente",      dur:4000, barTo:"100%", frog:"hold" },
+  { lbl:"Exhala...",  ph:"Suelta lento por la boca",      dur:6000, barTo:"0%",   frog:"exh"  },
+];
+
+function startBreath() {
+  stopBreath();
+  bCycles = 0; bPhaseIdx = 0;
+  document.getElementById('bDone').textContent = '';
+  runBPhase();
+}
+function runBPhase() {
+  const p = BPHASES[bPhaseIdx];
+  document.getElementById('bInstr').textContent = p.lbl;
+  document.getElementById('bPhase').textContent = p.ph;
+  const bar = document.getElementById('bBar');
+  const fb = document.getElementById('fb');
+  const fbelly = document.getElementById('fbelly');
+  const fm = document.getElementById('fmouth');
+  const fl = document.getElementById('flegsL');
+  const fr = document.getElementById('flegsR');
+
+  fb.className     = 'fb'     + (p.frog==='inh' ? ' inh' : '');
+  fbelly.className = 'fbelly' + (p.frog==='inh' ? ' inh' : '');
+  fm.className     = 'fmouth' + (p.frog==='exh' ? ' exh' : '');
+  fl.className     = 'flegs l'+ (p.frog==='inh' ? ' inh' : '');
+  fr.className     = 'flegs r'+ (p.frog==='inh' ? ' inh' : '');
+
+  bar.style.transition = 'none';
+  if (p.frog === 'inh') bar.style.width = '0%';
+  setTimeout(() => { bar.style.transition = `width ${p.dur}ms linear`; bar.style.width = p.barTo; }, 30);
+
+  let s = Math.round(p.dur / 1000);
+  document.getElementById('bCnt').textContent = s + 's';
+  const tick = setInterval(() => { s--; document.getElementById('bCnt').textContent = s > 0 ? s+'s' : ''; if(s<=0) clearInterval(tick); }, 1000);
+
+  bTimer = setTimeout(() => {
+    bPhaseIdx = (bPhaseIdx + 1) % BPHASES.length;
+    if (bPhaseIdx === 0) {
+      bCycles++;
+      document.getElementById('bDone').textContent = `✅ ${bCycles} ciclo${bCycles>1?'s':''} completado${bCycles>1?'s':''}`;
+    }
+    runBPhase();
+  }, p.dur);
+}
+function stopBreath() {
+  clearTimeout(bTimer); bPhaseIdx = 0;
+  document.getElementById('bInstr').textContent = 'Listo para comenzar';
+  document.getElementById('bPhase').textContent = 'Pulsa ▶ Iniciar para comenzar';
+  document.getElementById('bBar').style.width = '0%';
+  document.getElementById('bCnt').textContent = '';
+  ['fb','fbelly','fmouth','flegsL','flegsR'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.className = el.className.replace(/ (inh|exh)/g,'');
+  });
+}
+
+/* ── TABS ── */
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── VERB SELECT ── */
+const VERBS = [
+  "Ya no puedo más. Siento que todo me pesa y no encuentro la salida. Nadie me entiende.",
+  "Estoy muy asustada. Hoy casi no pude levantarme. Mi cuerpo no responde y no sé qué me pasa.",
+  "Me siento completamente sola. En casa nadie me apoya y en el trabajo tampoco. ¿Para qué sigo?"
+];
+function selVerb(el, tab, idx) {
+  document.querySelectorAll('#vlist-' + tab + ' .verb-item').forEach(v => v.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('verb-' + tab).value = 'Verbalización ' + (idx+1) + ': ' + VERBS[idx];
+}
+
+/* ── ENVIAR ── */
+function enviar(tab) {
+  const nombre = (document.getElementById('nombre-' + tab)?.value || '').trim();
+  const resp   = (document.getElementById('resp-' + tab)?.value || '').trim();
+  const msgEl  = document.getElementById('msg-' + tab);
+  const btn    = msgEl.previousElementSibling;
+
+  const SES = { A:'A - Escucha Activa', B:'B - Ventilación', C:'C - Categorización', D:'D - Redes de Apoyo', E:'E - Psicoeducación' };
+
+  if (!nombre) { showMsg(msgEl,'Por favor escribe tu nombre antes de enviar.',false); return; }
+  if (resp.length < 30) { showMsg(msgEl,'La respuesta es muy breve. Desarrolla más tu respuesta.',false); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Enviando...';
+
+  let extra = {};
+  if (tab === 'A') {
+    extra.verbalizacion = document.getElementById('verb-A')?.value || '';
+    extra.tecnicas = [...document.querySelectorAll('#chips-A .chip.on')].map(c=>c.textContent).join(', ');
+  }
+  if (tab === 'C') {
+    extra.necesidades = [...document.querySelectorAll('#needsGrid .need-card.on .need-name')].map(n=>n.textContent).join(', ');
+  }
+  if (tab === 'D') {
+    extra.redes = [...document.querySelectorAll('.net-card.on .net-name')].map(n=>n.textContent.trim()).join(', ');
+  }
+  if (tab === 'E') {
+    extra.sesion_practicada = document.getElementById('sesion-E')?.value || '';
+  }
+
+  const payload = {
+    nombre, sesion: SES[tab], respuesta: resp,
+    fecha: new Date().toLocaleString('es-EC',{timeZone:'America/Guayaquil'}),
+    ...extra
+  };
+
+  fetch(CONFIG.SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) })
+    .then(() => {
+      showMsg(msgEl, '✅ Enviado. ¡Excelente trabajo, ' + nombre.split(' ')[0] + '!', true);
+      btn.disabled = true; btn.innerHTML = '✓ Enviado'; btn.style.background = 'var(--teal)';
+    })
+    .catch(() => {
+      showMsg(msgEl,'⚠️ Error de conexión. Intenta de nuevo.',false);
+      btn.disabled = false; btn.innerHTML = '<span>Reintentar</span>';
+    });
+}
+function showMsg(el,txt,ok){ el.textContent=txt; el.className='smsg '+(ok?'ok':'err'); }
+
+/* ── MODAL ── */
+function abrirModal(){ document.getElementById('mModal').classList.add('open'); setTimeout(()=>document.getElementById('mPass').focus(),100); }
+function closeModal(){ document.getElementById('mModal').classList.remove('open'); }
+function checkPass(){
+  if(document.getElementById('mPass').value===CONFIG.PASSWORD){ closeModal(); openPanel(); }
+  else { document.getElementById('mErr').style.display='block'; document.getElementById('mPass').value=''; }
+}
+document.getElementById('mModal').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+document.getElementById('mPass').addEventListener('keydown',function(e){ if(e.key==='Enter') checkPass(); });
+
+/* ── PANEL ── */
+let allReps = [];
+function openPanel(){ document.getElementById('pDoc').classList.add('open'); document.body.style.overflow='hidden'; loadReps(); }
+function closePanel(){ document.getElementById('pDoc').classList.remove('open'); document.body.style.overflow=''; }
+function loadReps(){
+  document.getElementById('repList').innerHTML='<div class="no-reps">⏳ Cargando respuestas desde Google Sheets...</div>';
+  fetch(CONFIG.SCRIPT_URL+'?action=getAll')
+    .then(r=>r.json())
+    .then(data=>{ allReps=data.reportes||[]; updateStats(); renderReps(); })
+    .catch(()=>{ document.getElementById('repList').innerHTML='<div class="no-reps">⚠️ No se pudieron cargar.<br><small>Verifica que el SCRIPT_URL esté configurado correctamente.</small></div>'; });
+}
+function updateStats(){
+  const hoy = new Date().toLocaleDateString('es-EC',{timeZone:'America/Guayaquil'});
+  document.getElementById('stTotal').textContent = allReps.length;
+  document.getElementById('stHoy').textContent   = allReps.filter(r=>r.fecha&&r.fecha.includes(hoy.split('/').reverse().join('/'))).length;
+  document.getElementById('stSes').textContent   = [...new Set(allReps.map(r=>r.sesion))].length;
+  document.getElementById('stPart').textContent  = [...new Set(allReps.map(r=>r.nombre))].length;
+}
+function renderReps(){
+  const fS = document.getElementById('filtSes').value;
+  const fN = document.getElementById('filtNom').value.toLowerCase();
+  const lista = allReps.filter(r=>(!fS||r.sesion===fS)&&(!fN||(r.nombre&&r.nombre.toLowerCase().includes(fN))));
+  const cont = document.getElementById('repList');
+  if(!lista.length){ cont.innerHTML='<div class="no-reps">No hay respuestas con ese filtro.</div>'; return; }
+  cont.innerHTML = lista.map(r=>{
+    const col = SES_COLORS[r.sesion]||{bg:'#F1EFE8',color:'#5F5E5A'};
+    return `<div class="rep-card">
+      <div class="rep-meta">
+        <span class="rep-nombre">👤 ${e(r.nombre||'—')}</span>
+        <span class="rep-sesion" style="background:${col.bg};color:${col.color}">${e(r.sesion||'—')}</span>
+        <span class="rep-fecha">${e(r.fecha||'')}</span>
+      </div>
+      ${r.verbalizacion?`<div class="rep-campo"><div class="rep-clbl">Verbalización elegida</div><div class="rep-cval">${e(r.verbalizacion)}</div></div>`:''}
+      ${r.tecnicas?`<div class="rep-campo"><div class="rep-clbl">Técnicas marcadas</div><div class="rep-cval">${e(r.tecnicas)}</div></div>`:''}
+      ${r.necesidades?`<div class="rep-campo"><div class="rep-clbl">Necesidades identificadas</div><div class="rep-cval">${e(r.necesidades)}</div></div>`:''}
+      ${r.redes?`<div class="rep-campo"><div class="rep-clbl">Redes seleccionadas</div><div class="rep-cval">${e(r.redes)}</div></div>`:''}
+      ${r.sesion_practicada?`<div class="rep-campo"><div class="rep-clbl">Sesión practicada</div><div class="rep-cval">${e(r.sesion_practicada)}</div></div>`:''}
+      <div class="rep-campo"><div class="rep-clbl">Respuesta</div><div class="rep-cval">${e(r.respuesta||'—')}</div></div>
+    </div>`;
+  }).join('');
+}
+function e(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+</script>
+</body>
+</html>
